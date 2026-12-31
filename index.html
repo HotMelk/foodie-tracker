@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014"><title>Max Nutrition Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#101014;--panel:#1a1a21;--line:#30303a;--muted:#92929e;--text:#f4f4f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);background:#141419;position:sticky;top:0;z-index:5}
+.brand{font-weight:750;letter-spacing:.01em}.brand span{color:#9999a4;font-weight:500}.menu{display:flex;gap:7px;overflow:auto;padding:10px 12px;border-bottom:1px solid var(--line);background:#141419;scrollbar-width:none}.menu button,.mobile button{border:1px solid transparent;background:transparent;color:#aaaab4;padding:9px 12px;border-radius:10px;white-space:nowrap;font:inherit;cursor:pointer}.menu button.active,.mobile button.active{background:#292932;color:#fff;border-color:#3a3a45}
+main{max-width:980px;margin:auto;padding:16px 14px 90px}.frame{width:100%;height:calc(100vh - 160px);min-height:640px;border:0;border-radius:14px;background:var(--bg);display:block}
+.mobile{display:none;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#17171d;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}.mobile button{font-size:11px;padding:8px 5px;flex:1}
+@media(max-width:650px){header{height:56px}.menu{display:none}.mobile{display:flex}main{padding:8px 8px 78px}.frame{height:calc(100dvh - 145px);min-height:580px;border-radius:10px}}
+</style></head><body>
+<header><div class="brand">MAX <span>· NUTRITION</span></div><div style="font-size:12px;color:#92929e">Personal tracker</div></header>
+<nav class="menu" id="desktop"></nav><main><iframe class="frame" id="view" title="Nutrition tracker section" src="sections/home/index.html"></iframe></main><nav class="mobile" id="mobile"></nav>
+<script>
+const pages=[
+ ['home','Home','⌂'],['add_food','Add food','＋'],['fridge','Fridge','▣'],['recipes','Recipes','♨'],['shopping','Shopping','☷'],['reminders','Reminders','◷'],['progress','Progress','↗'],['nutrition','Nutrition','◉'],['profile','Profile','◎'],['settings','Settings','⚙']
+];
+const view=document.getElementById('view');
+function go(id){view.src='sections/'+id+'/index.html';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.title='Max Nutrition — '+pages.find(p=>p[0]===id)[1];}
+for(const host of [document.getElementById('desktop'),document.getElementById('mobile')])pages.forEach(([id,label,icon])=>{const b=document.createElement('button');b.type='button';b.dataset.page=id;b.textContent=host.id==='mobile'?icon+' '+label:label;b.onclick=()=>go(id);host.appendChild(b)});
+go('home');
+</script></body></html>
