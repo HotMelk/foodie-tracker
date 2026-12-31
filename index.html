@@ -10,7 +10,7 @@ main{max-width:980px;margin:auto;padding:16px 14px 90px}.frame{width:100%;height
 .mobile{display:none;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#17171d;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}.mobile button{font-size:11px;padding:8px 5px;flex:1}
 @media(max-width:650px){header{height:56px}.menu{display:none}.mobile{display:flex}main{padding:8px 8px 78px}.frame{height:calc(100dvh - 145px);min-height:580px;border-radius:10px}}
 </style></head><body>
-<header><div class="brand">MAX <span>· NUTRITION</span></div><div style="font-size:12px;color:#92929e">Personal tracker</div></header>
+<header><button class="brand" type="button" onclick="go('home')" aria-label="Return to Home">MAX <span>· NUTRITION</span> <span aria-hidden="true">⌂</span></button><div style="font-size:12px;color:#92929e">Personal tracker</div></header>
 <nav class="menu" id="desktop"></nav><main><iframe class="frame" id="view" title="Nutrition tracker section" src="sections/home/index.html"></iframe></main><nav class="mobile" id="mobile"></nav>
 <script>
 const pages=[

@@ -28,7 +28,7 @@
   <button class="quick" onclick="navigateTo('shopping','Find missing recipe ingredients at your preferred supermarket.')"><span class="emoji">🛒</span><b>Shopping</b></button>
  </div><div class="note">Your extra tools are one tap away, without crowding your daily summary.</div></section>
 </main>
-<nav class="nav"><div class="navinner"><button class="active" onclick="navigateTo('home','You are viewing your daily dashboard.')"><span>⌂</span>Home</button><button onclick="navigateTo('add_food','Barcode scan, search and manual entry will be built in the Add Food section.')"><span>⊕</span>Add</button><button onclick="navigateTo('fridge','Your grocery inventory will live here.')"><span>▣</span>Fridge</button><button onclick="navigateTo('recipes','Your recipe generator and saved meals will live here.')"><span>♨</span>Recipes</button><button onclick="navigateTo('settings','Shopping, reminders, diary, progress and settings will be available here.')"><span>☰</span>More</button></div></nav>
+
 <div class="toast" id="toast" role="status"></div><div class="modalback" id="back" onclick="if(event.target===this)hide()"><div class="modal"><h3 id="mtitle"></h3><p id="mbody"></p><button onclick="hide()">Got it</button><button class="close" onclick="hide()">Close</button></div></div>
 <script>
 function navigateTo(page){window.parent.postMessage({type:'max-nutrition-navigate',page},'*')}
