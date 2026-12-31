@@ -10,6 +10,8 @@
 <section class="card"><div class="head"><h2>Weight history</h2><span class="hint" id="historyCount">0 entries</span></div><div id="history" class="empty">Your weigh-ins will appear here.</div></section>
 <p class="foot">Prototype: weight entries are saved locally in this browser on this device. No account sync or backup yet.</p></main>
 <script>
+function navigateTo(page){window.parent.postMessage({type:'max-nutrition-navigate',page},'*')}
+
 const $=id=>document.getElementById(id);let entries=[];try{entries=JSON.parse(localStorage.getItem('maxNutritionWeightHistory')||'[]')}catch(e){}let range=7;
 $('date').value=new Date().toISOString().slice(0,10);
 function save(){localStorage.setItem('maxNutritionWeightHistory',JSON.stringify(entries))}

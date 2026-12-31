@@ -10,6 +10,8 @@
 <section class="card"><div class="head"><h2>Daily targets</h2><span class="hint">Editable preview</span></div><div class="grid"><div class="field"><label for="targetKcal">Calorie target (kcal)</label><input id="targetKcal" type="number" min="0" placeholder="e.g. 2000"></div><div class="field"><label for="targetProtein">Protein target (g)</label><input id="targetProtein" type="number" min="0" placeholder="e.g. 120"></div><div class="field"><label for="targetCarbs">Carb target (g)</label><input id="targetCarbs" type="number" min="0" placeholder="Optional"></div><div class="field"><label for="targetFat">Fat target (g)</label><input id="targetFat" type="number" min="0" placeholder="Optional"></div></div><button class="primary" id="saveTargets">Save targets</button><p class="note" style="margin-top:10px">Targets are optional and can later be calculated from your profile and goals. This preview does not provide medical nutrition advice.</p></section>
 <p class="foot">Prototype: target values are stored locally. Intake totals will connect to the shared food diary in the combined app.</p></main>
 <script>
+function navigateTo(page){window.parent.postMessage({type:'max-nutrition-navigate',page},'*')}
+
 const $=id=>document.getElementById(id);let targets={};try{targets=JSON.parse(localStorage.getItem('maxNutritionTargets')||'{}')}catch(e){}
 ['Kcal','Protein','Carbs','Fat'].forEach(k=>{if(targets[k.toLowerCase()]!=null)$('target'+k).value=targets[k.toLowerCase()]});
 $('saveTargets').onclick=()=>{targets={kcal:$('targetKcal').value,protein:$('targetProtein').value,carbs:$('targetCarbs').value,fat:$('targetFat').value};localStorage.setItem('maxNutritionTargets',JSON.stringify(targets));alert('Targets saved on this device.')};

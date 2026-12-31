@@ -15,6 +15,8 @@
 <section class="card"><div class="head"><h2>Notification settings</h2><span class="hint">Coming later</span></div><p class="note">The finished app can request permission for iPhone notifications, let you choose quiet hours, and send reminders even when the app is not open. This preview stores the schedule locally but does not send notifications.</p></section>
 <p class="foot">Prototype: reminders are stored locally in this browser on this device. No account sync or push notifications yet.</p></main>
 <script>
+function navigateTo(page){window.parent.postMessage({type:'max-nutrition-navigate',page},'*')}
+
 const $=id=>document.getElementById(id);let reminders=[];try{reminders=JSON.parse(localStorage.getItem('maxNutritionReminders')||'[]')}catch(e){}
 function save(){localStorage.setItem('maxNutritionReminders',JSON.stringify(reminders))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}

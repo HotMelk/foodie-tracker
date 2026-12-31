@@ -10,6 +10,8 @@
 <section class="card"><div class="head"><h2>Recipe ingredients</h2><span class="hint">Coming together</span></div><p class="note">In the full app, missing ingredients from saved recipes will be addable to this list with one tap. For now, you can add them manually above.</p></section>
 <p class="foot">Prototype: your shopping list is stored locally in this browser on this device. No account sync or retailer price lookup yet.</p></main>
 <script>
+function navigateTo(page){window.parent.postMessage({type:'max-nutrition-navigate',page},'*')}
+
 const $=id=>document.getElementById(id);let items=[];try{items=JSON.parse(localStorage.getItem('maxNutritionShopping')||'[]')}catch(e){}let filter='All';
 function save(){localStorage.setItem('maxNutritionShopping',JSON.stringify(items))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}

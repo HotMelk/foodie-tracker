@@ -15,6 +15,8 @@
 <div class="field"><input id="search" placeholder="Search your inventory…"></div><div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Opened">Opened</button><button class="filter" data-filter="Dairy & eggs">Dairy & eggs</button><button class="filter" data-filter="Fruit & vegetables">Fruit & veg</button></div><div id="list" style="margin-top:12px"></div>
 </section><p class="foot">Prototype: inventory is saved locally in this browser on this device. No account sync or backup yet.</p></main>
 <script>
+function navigateTo(page){window.parent.postMessage({type:'max-nutrition-navigate',page},'*')}
+
 const $=id=>document.getElementById(id);let items=[];try{items=JSON.parse(localStorage.getItem('maxNutritionFridge')||'[]')}catch(e){}let filter='All';
 $('add').onclick=()=>{const name=$('name').value.trim(),amount=Number($('amount').value);if(!name||!Number.isFinite(amount)||amount<=0){alert('Enter a product name and a quantity greater than zero.');return}items.unshift({id:Date.now(),name,category:$('category').value,amount,unit:$('unit').value,opened:$('openedDate').value});save();$('name').value='';$('amount').value='500';$('openedDate').value='';render()};
 function save(){localStorage.setItem('maxNutritionFridge',JSON.stringify(items))}

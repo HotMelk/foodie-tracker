@@ -10,6 +10,8 @@
 <section class="card"><div class="head"><h2>Saved recipes</h2><span class="hint" id="savedCount">0 saved</span></div><div id="savedList" class="empty">Save a recipe to keep it here.</div></section>
 <p class="foot">Prototype: recipe ideas are sample content. Ingredient matching, nutrition values, and saved recipes are illustrative and stored locally on this device.</p></main>
 <script>
+function navigateTo(page){window.parent.postMessage({type:'max-nutrition-navigate',page},'*')}
+
 const $=id=>document.getElementById(id);let inventory=[];try{inventory=JSON.parse(localStorage.getItem('maxNutritionFridge')||'[]')}catch(e){}let saved=[];try{saved=JSON.parse(localStorage.getItem('maxNutritionSavedRecipes')||'[]')}catch(e){}let filter='All';
 const recipes=[
 {id:'skyr-bowl',name:'Berry Skyr Protein Bowl',meal:'Breakfast',time:5,kcal:320,protein:32,tags:['High protein','Quick','Vegetarian','Low calorie','Budget'],desc:'Creamy skyr with berries, oats and a little crunch.',ingredients:['Skyr','Mixed berries','Oats','Honey'],steps:['Add skyr to a bowl.','Top with berries and oats.','Drizzle with a little honey and serve.']},

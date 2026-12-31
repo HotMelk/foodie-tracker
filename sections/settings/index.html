@@ -29,6 +29,8 @@ main{max-width:760px;margin:auto;padding:28px 20px 60px}.top{display:flex;justif
 <div class="toast" id="status" role="status"></div>
 </main>
 <script>
+function navigateTo(page){window.parent.postMessage({type:'max-nutrition-navigate',page},'*')}
+
 const keys=['maxNutritionDiary','maxNutritionFridge','maxNutritionSavedRecipes','maxNutritionShopping','maxNutritionReminders','maxNutritionWeightHistory','maxNutritionTargets','maxNutritionProfile','maxNutritionSettings'];
 const defaults={store:'REWE',unit:'g',meal:false,water:false,other:false};
 function read(){try{return JSON.parse(localStorage.getItem('maxNutritionSettings'))||{}}catch{return {}}}

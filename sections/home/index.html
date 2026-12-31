@@ -11,26 +11,28 @@
 </head>
 <body>
 <main class="app">
- <header class="top"><div><div class="brand">Max Nutrition</div><div class="sub">Your daily nutrition, at a glance.</div></div><button class="iconbtn" aria-label="Settings" onclick="show('Settings','Goals, supermarket, reminders and app preferences will live here.')">⚙</button></header>
+ <header class="top"><div><div class="brand">Max Nutrition</div><div class="sub">Your daily nutrition, at a glance.</div></div><button class="iconbtn" aria-label="Settings" onclick="navigateTo('settings','Goals, supermarket, reminders and app preferences will live here.')">⚙</button></header>
  <div class="datebar"><h1>Today</h1><span id="date"></span></div>
  <section class="stats" aria-label="Daily nutrition progress">
   <article class="card"><div class="statlabel">Calories</div><div class="number">—</div><div class="unit">Set your daily target</div><div class="track"><div class="fill" style="width:0%"></div></div></article>
   <article class="card"><div class="statlabel">Protein</div><div class="number">—</div><div class="unit">Set your daily target</div><div class="track"><div class="fill" style="width:0%"></div></div></article>
  </section>
- <section class="section"><div class="sectionhead"><h2>Today's meals</h2><button class="link" onclick="show('Food Diary','Your logged meals and daily history will appear here.')">View diary →</button></div>
+ <section class="section"><div class="sectionhead"><h2>Today's meals</h2><button class="link" onclick="navigateTo('add_food','Your logged meals and daily history will appear here.')">View diary →</button></div>
   <div class="card" style="padding:4px 15px"><div class="meal"><div class="mealicon">☕</div><div class="mealmain"><div class="mealname">Breakfast</div><div class="mealdetail">Nothing logged yet</div></div><div class="mealcal">—</div></div><div class="meal"><div class="mealicon">🥗</div><div class="mealmain"><div class="mealname">Lunch</div><div class="mealdetail">Nothing logged yet</div></div><div class="mealcal">—</div></div><div class="meal"><div class="mealicon">🍽</div><div class="mealmain"><div class="mealname">Dinner</div><div class="mealdetail">Nothing logged yet</div></div><div class="mealcal">—</div></div></div>
-  <button class="add" onclick="show('Add food','The next section will include barcode scanning, product search and manual food entry.')">＋ Add food</button>
+  <button class="add" onclick="navigateTo('add_food','The next section will include barcode scanning, product search and manual food entry.')">＋ Add food</button>
  </section>
  <section class="section"><div class="sectionhead"><h2>Quick access</h2></div><div class="quickgrid">
-  <button class="quick" onclick="show('My Fridge','Scan or add groceries, track quantities and keep an eye on expiry dates.')"><span class="emoji">▣</span><b>Fridge</b></button>
-  <button class="quick" onclick="show('Recipes','Generate meals from your fridge and see nutrition per serving.')"><span class="emoji">♨</span><b>Recipes</b></button>
-  <button class="quick" onclick="show('Reminders','Set meal and hydration reminders that suit your day.')"><span class="emoji">♧</span><b>Reminders</b></button>
-  <button class="quick" onclick="show('Shopping','Find missing recipe ingredients at your preferred supermarket.')"><span class="emoji">🛒</span><b>Shopping</b></button>
+  <button class="quick" onclick="navigateTo('fridge','Scan or add groceries, track quantities and keep an eye on expiry dates.')"><span class="emoji">▣</span><b>Fridge</b></button>
+  <button class="quick" onclick="navigateTo('recipes','Generate meals from your fridge and see nutrition per serving.')"><span class="emoji">♨</span><b>Recipes</b></button>
+  <button class="quick" onclick="navigateTo('reminders','Set meal and hydration reminders that suit your day.')"><span class="emoji">♧</span><b>Reminders</b></button>
+  <button class="quick" onclick="navigateTo('shopping','Find missing recipe ingredients at your preferred supermarket.')"><span class="emoji">🛒</span><b>Shopping</b></button>
  </div><div class="note">Your extra tools are one tap away, without crowding your daily summary.</div></section>
 </main>
-<nav class="nav"><div class="navinner"><button class="active" onclick="show('Home','You are viewing your daily dashboard.')"><span>⌂</span>Home</button><button onclick="show('Add Food','Barcode scan, search and manual entry will be built in the Add Food section.')"><span>⊕</span>Add</button><button onclick="show('My Fridge','Your grocery inventory will live here.')"><span>▣</span>Fridge</button><button onclick="show('Recipes','Your recipe generator and saved meals will live here.')"><span>♨</span>Recipes</button><button onclick="show('More','Shopping, reminders, diary, progress and settings will be available here.')"><span>☰</span>More</button></div></nav>
+<nav class="nav"><div class="navinner"><button class="active" onclick="navigateTo('home','You are viewing your daily dashboard.')"><span>⌂</span>Home</button><button onclick="navigateTo('add_food','Barcode scan, search and manual entry will be built in the Add Food section.')"><span>⊕</span>Add</button><button onclick="navigateTo('fridge','Your grocery inventory will live here.')"><span>▣</span>Fridge</button><button onclick="navigateTo('recipes','Your recipe generator and saved meals will live here.')"><span>♨</span>Recipes</button><button onclick="navigateTo('settings','Shopping, reminders, diary, progress and settings will be available here.')"><span>☰</span>More</button></div></nav>
 <div class="toast" id="toast" role="status"></div><div class="modalback" id="back" onclick="if(event.target===this)hide()"><div class="modal"><h3 id="mtitle"></h3><p id="mbody"></p><button onclick="hide()">Got it</button><button class="close" onclick="hide()">Close</button></div></div>
 <script>
+function navigateTo(page){window.parent.postMessage({type:'max-nutrition-navigate',page},'*')}
+
 document.getElementById('date').textContent=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'}).format(new Date());
 function show(t,b){document.getElementById('mtitle').textContent=t;document.getElementById('mbody').textContent=b;document.getElementById('back').classList.add('open')};function hide(){document.getElementById('back').classList.remove('open')}
 </script>

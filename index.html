@@ -19,5 +19,6 @@ const pages=[
 const view=document.getElementById('view');
 function go(id){view.src='sections/'+id+'/index.html';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.title='Max Nutrition — '+pages.find(p=>p[0]===id)[1];}
 for(const host of [document.getElementById('desktop'),document.getElementById('mobile')])pages.forEach(([id,label,icon])=>{const b=document.createElement('button');b.type='button';b.dataset.page=id;b.textContent=host.id==='mobile'?icon+' '+label:label;b.onclick=()=>go(id);host.appendChild(b)});
+window.addEventListener('message',e=>{if(e.data&&e.data.type==='max-nutrition-navigate'&&pages.some(p=>p[0]===e.data.page))go(e.data.page)});
 go('home');
 </script></body></html>
